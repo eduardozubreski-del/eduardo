@@ -1,0 +1,309 @@
+/* ==========================================================================
+   VARIÁVEIS DE DESIGN SYSTEM (CUSTOM PROPERTIES)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores */
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --bg-main: #f8fafc;
+    --bg-surface: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    
+    /* Espaçamentos e Arredondamentos */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --radius: 8px;
+    
+    /* Font Base (Para controle de acessibilidade) */
+    --font-base-size: 100%;
+}
+
+/* ==========================================================================
+   MODO DE ALTO CONTRASTE (WCAG AAA COMPLIANT)
+   ========================================================================== */
+body.high-contrast {
+    --primary-color: #ffff00;
+    --primary-hover: #ffffffff;
+    --bg-main: #000000;
+    --bg-surface: #121212;
+    --text-main: #ffffff;
+    --text-muted: #e0e0e0;
+    --border-color: #ffffff;
+}
+
+body.high-contrast .btn-primary {
+    color: #000000 !important;
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+body.high-contrast .carousel-btn {
+    background: #000000;
+    border: 2px solid #ffffff;
+}
+
+/* ==========================================================================
+   ESTILOS GERAIS E RESET
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: var(--font-base-size);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Foco Visível para Acessibilidade Teclado */
+*:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   BARRA DE ACESSIBILIDADE
+   ========================================================================== */
+.accessibility-bar {
+    background-color: var(--text-main);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+.accessibility-bar button {
+    background: transparent;
+    border: 1px solid var(--bg-main);
+    color: var(--bg-main);
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+/* ==========================================================================
+   HEADER & NAVEGAÇÃO
+   ========================================================================== */
+.main-header {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.logo span { color: var(--primary-color); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-md);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   LAYOUT GRID RESPONSIVO (MOBILE-FIRST)
+   ========================================================================== */
+.hero-section {
+    padding: 4rem var(--spacing-lg);
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-surface), var(--bg-main));
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: bold;
+    margin-top: var(--spacing-md);
+    transition: background 0.2s;
+}
+
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+/* Grid de Cursos - Altere as colunas aqui se necessário */
+.courses-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem var(--spacing-lg);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Padrão Mobile */
+    gap: var(--spacing-lg);
+}
+
+.course-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Media Query para Desktops */
+@media (min-width: 768px) {
+    .courses-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 Colunas em Desktop */
+    }
+}
+
+/* ==========================================================================
+   COMPONENTE: CARROSSEL (DEPOIMENTOS)
+   ========================================================================== */
+.testimonials-section {
+    background-color: var(--bg-surface);
+    padding: 4rem var(--spacing-lg);
+    overflow: hidden;
+}
+
+.carousel-container {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.carousel-track-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    list-style: none;
+    transition: transform 0.3s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: var(--spacing-lg);
+    text-align: center;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.carousel-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+
+/* ==========================================================================
+   COMPONENTE: ACORDEÃO (FAQ)
+   ========================================================================== */
+.faq-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem var(--spacing-lg);
+}
+
+.accordion-item {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.accordion-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: var(--spacing-md) 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-main);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+    color: var(--text-muted);
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 200px; /* Ajuste dinâmico via CSS */
+    padding-bottom: var(--spacing-md);
+}
+
+/* ==========================================================================
+   ANIMAÇÃO SCROLL REVEAL E FOOTER
+   ========================================================================== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.main-footer {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background-color: var(--text-main);
+    color: var(--bg-main);
+}

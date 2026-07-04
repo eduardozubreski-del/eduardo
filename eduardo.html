@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevInclusivo - Cursos de Tecnologia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+        <button id="btn-contrast" aria-pressed="false">🌓 Alto Contraste</button>
+        <button id="btn-font-increase" aria-label="Aumentar tamanho do texto">A+</button>
+        <button id="btn-font-decrease" aria-label="Diminuir tamanho do texto">A-</button>
+    </div>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" aria-label="DevInclusivo Home">Dev<span>Inclusivo</span></a>
+            <nav aria-label="Menu Principal">
+                <ul class="nav-links">
+                    <li><a href="#cursos">Cursos</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#faq">Dúvidas</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-content scroll-reveal">
+                <h1 id="hero-title">Aprenda programação sem barreiras.</h1>
+                <p>Cursos de tecnologia 100% acessíveis, pensados para a sua melhor experiência de aprendizado.</p>
+                <a href="#cursos" class="btn-primary">Conhecer Cursos</a>
+            </div>
+        </section>
+
+        <section id="cursos" class="courses-section scroll-reveal" aria-labelledby="courses-title">
+            <h2 id="courses-title" class="section-title">Nossos Cursos</h2>
+            <div id="courses-grid" class="courses-grid">
+                </div>
+        </section>
+
+        <section id="depoimentos" class="testimonials-section scroll-reveal" aria-labelledby="testimonials-title">
+            <h2 id="testimonials-title" class="section-title">O que dizem nossos alunos</h2>
+            
+            <div class="carousel-container" role="region" aria-roledescription="carrossel" aria-label="Depoimentos de alunos">
+                <div class="carousel-track-container">
+                    <ul class="carousel-track" id="carousel-track">
+                        </ul>
+                </div>
+                
+                <div class="carousel-controls">
+                    <button class="carousel-btn btn-prev" aria-label="Depoimento anterior">❮</button>
+                    <button class="carousel-btn btn-next" aria-label="Próximo depoimento">❯</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq-section scroll-reveal" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title">Perguntas Frequentes</h2>
+            <div class="accordion-container" id="faq-accordion">
+                </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 DevInclusivo. Feito com foco em acessibilidade digital.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
